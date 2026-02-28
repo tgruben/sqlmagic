@@ -1,0 +1,19 @@
+default_connection = "local"
+
+[connections.local]
+type = "sqlite"
+path = "/tmp/test.db"
+
+[connections.prod]
+type = "postgres"
+dsn = "postgres://user:pass@localhost/db?sslmode=disable"
+  [connections.prod.sqls]
+  driver = "postgresql"
+  data_source_name = "postgres://user:pass@localhost/db?sslmode=disable"
+
+[connections.duck]
+type = "duckdb"
+path = "/tmp/test.duckdb"
+  [connections.duck.sqls]
+  driver = "duckdb"
+  data_source_name = "/tmp/test.duckdb"
